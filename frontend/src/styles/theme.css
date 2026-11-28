@@ -1,0 +1,41 @@
+/* Change these tokens to rebrand the entire application. No Tailwind/MUI setup required. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --brand: #4f5bd5;
+  --brand-hover: #3d49bd;
+  --brand-soft: #eef0ff;
+  --brand-text: #3f4ab7;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-hover: #f0f4f8;
+  --text: #18253f;
+  --muted: #71809a;
+  --line: #e4e9f2;
+  --input: #ffffff;
+  --success: #23774f;
+  --success-soft: #edf8f1;
+  --danger: #ba3030;
+  --danger-soft: #fff1f0;
+  --shadow: 0 14px 38px rgb(31 52 92 / 7%);
+  --radius: 16px;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --brand: #8995ff;
+  --brand-hover: #a4adff;
+  --brand-soft: #20294f;
+  --brand-text: #b9c0ff;
+  --bg: #0d1424;
+  --surface: #141e32;
+  --surface-hover: #1b2942;
+  --text: #edf2ff;
+  --muted: #9aa9c2;
+  --line: #273754;
+  --input: #101a2d;
+  --success: #79d8a6;
+  --success-soft: #183529;
+  --danger: #ff9991;
+  --danger-soft: #402426;
+  --shadow: 0 14px 38px rgb(0 0 0 / 18%);
+  --radius: 16px;
+}
