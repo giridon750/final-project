@@ -1,6 +1,7 @@
 import * as homework from '../services/homework.service.js';
 import * as parent from '../services/parent.service.js';
 import { sendData } from '../utils/response.js';
+import { clearWorkspaceCookie, workspaceCookieOptions } from '../utils/sessionToken.js';
 
 export async function dashboard(req, res) {
   return sendData(res, { summary: await homework.dashboard(req.user.id) });
@@ -35,8 +36,7 @@ export async function studentWorkspace(req, res) {
 export async function closeStudentWorkspace(req, res) {
   const config = req.app.locals.config;
   await parent.closeWorkspace(req.user.id, req.workspaceSessionId);
-  const workspaceCookieName = config.workspaceCookieName || `${config.cookieName}_student_workspace`;
-  res.clearCookie(workspaceCookieName, { httpOnly: true, sameSite: 'lax', secure: config.production, path: '/api' });
+  clearWorkspaceCookie(res, config);
   return sendData(res, null, 200, 'Student workspace closed.');
 }
 export async function submit(req, res) {
@@ -64,7 +64,7 @@ export async function openStudentWorkspace(req, res) {
   const config = req.app.locals.config;
   const result = await parent.openWorkspace(req.user.id, req.params.studentId, req.validated.studentPin, config);
   const workspaceCookieName = config.workspaceCookieName || `${config.cookieName}_student_workspace`;
-  res.cookie(workspaceCookieName, result.token, { httpOnly: true, sameSite: 'lax', secure: config.production, path: '/api', maxAge: 30 * 60 * 1000 });
+  res.cookie(workspaceCookieName, result.token, workspaceCookieOptions(config));
   return sendData(res, { expiresAt: result.expiresAt }, 200, 'Student workspace opened.');
 }
 export async function createStudent(req, res) {

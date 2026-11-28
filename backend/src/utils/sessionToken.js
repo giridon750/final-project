@@ -33,8 +33,23 @@ export function cookieOptions(config) {
     maxAge: config.sessionDays * 86400000
   };
 }
+export function workspaceCookieOptions(config) {
+  return {
+    httpOnly: true,
+    sameSite: config.production ? 'none' : 'lax',
+    secure: config.production,
+    path: '/api',
+    maxAge: 30 * 60 * 1000
+  };
+}
 export function clearSessionCookie(res, config) {
   const options = cookieOptions(config);
   delete options.maxAge;
   res.clearCookie(config.cookieName, options);
+}
+export function clearWorkspaceCookie(res, config) {
+  const options = workspaceCookieOptions(config);
+  delete options.maxAge;
+  const workspaceCookieName = config.workspaceCookieName || `${config.cookieName}_student_workspace`;
+  res.clearCookie(workspaceCookieName, options);
 }
