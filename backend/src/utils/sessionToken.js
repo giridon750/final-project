@@ -27,7 +27,7 @@ export function verifySession(token, config) {
 export function cookieOptions(config) {
   return {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: config.production ? 'none' : 'lax',
     secure: config.production,
     path: '/api',
     maxAge: config.sessionDays * 86400000
